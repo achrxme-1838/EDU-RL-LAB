@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-# 261013 hw: wandb
+# wandb
 
 import os
 
