@@ -15,7 +15,7 @@ from isaaclab.managers import RewardTermCfg as RewTerm
 from isaaclab.managers import SceneEntityCfg
 from isaaclab.managers import TerminationTermCfg as DoneTerm
 from isaaclab.scene import InteractiveSceneCfg
-# 261014 hw: demo
+# demo
 from isaaclab.sensors import ContactSensorCfg, RayCasterCfg, patterns
 from isaaclab.terrains import TerrainImporterCfg
 from isaaclab.terrains.config.rough import ROUGH_TERRAINS_CFG  # noqa: F401
@@ -67,7 +67,7 @@ class RobotSceneCfg(InteractiveSceneCfg):
     )
     robot: ArticulationCfg = ROBOT_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
 
-    # 261014 hw: demo (height_scanner is not used in observations)
+    # demo (height_scanner is not used in observations)
     contact_forces = ContactSensorCfg(
         prim_path="{ENV_REGEX_NS}/Robot/.*", history_length=3, track_air_time=True, debug_vis=False
     )
@@ -248,7 +248,7 @@ class RewardsCfg:
     energy = RewTerm(func=mdp.energy, weight=-2e-5)
 
     flat_orientation_l2 = RewTerm(func=mdp.flat_orientation_l2, weight=-2.5)
-    # 261013 hw: base_height
+    # base_height
     base_height = RewTerm(func=mdp.base_height_l2, weight=-1.0, params={"target_height": 0.32})
 
     joint_pos = RewTerm(
@@ -333,7 +333,7 @@ class Go2EnvCfg(ManagerBasedRLEnvCfg):
         self.episode_length_s = 20.0
         self.sim.dt = 0.005
         self.sim.render_interval = self.decimation
-        # 261014 hw: demo (camera follows the env 0 robot)
+        # demo (camera follows the env 0 robot)
         self.viewer.origin_type = "asset_root"
         self.viewer.asset_name = "robot"
         self.viewer.eye = (2.5, 2.5, 1.5)
@@ -343,7 +343,7 @@ class Go2EnvCfg(ManagerBasedRLEnvCfg):
         self.scene.contact_forces.update_period = self.sim.dt
         self.scene.height_scanner.update_period = self.decimation * self.sim.dt
 
-        # 261014 hw: day-4 experiments (uncomment one line; train and play both use it)
+        # day-4 experiments (uncomment one line; train and play both use it)
         # self.scene.terrain.terrain_generator = STAIRS_TERRAIN_CFG
         # self.terminations.base_contact = self.terminations.bad_orientation = None
 
@@ -359,7 +359,7 @@ class Go2EnvCfg(ManagerBasedRLEnvCfg):
 class Go2PlayEnvCfg(Go2EnvCfg):
     def __post_init__(self):
         super().__post_init__()
-        # 261014 hw: demo
+        # demo
         # self.scene.terrain.terrain_generator = ROUGH_TERRAINS_CFG
         self.scene.num_envs = 32
         self.scene.terrain.terrain_generator.num_rows = 2
@@ -371,7 +371,7 @@ class Go2PlayEnvCfg(Go2EnvCfg):
         self.curriculum.lin_vel_cmd_levels = None
         self.scene.terrain.terrain_generator.curriculum = False
 
-        # 261014 hw: demo (uncomment and change values only; the training cfg above stays unchanged)
+        # demo (uncomment and change values only; the training cfg above stays unchanged)
         # self.events.push_robot = EventCfg().push_robot
         # self.events.push_robot.params["velocity_range"] = {"x": (-1.5, 1.5), "y": (-1.5, 1.5)}
         # self.events.push_robot.interval_range_s = (2.0, 2.0)
@@ -393,13 +393,13 @@ class Go2PlayEnvCfg(Go2EnvCfg):
         # self.scene.robot.spawn.articulation_props.fix_root_link = True
         # self.scene.robot.init_state.pos = (0.0, 0.0, 0.8)
 
-        # 261022 hw: day-5 (play only; terrain lines set 5x4 tiles themselves)
+        # day-5 (play only; terrain lines set 5x4 tiles themselves)
         # self.scene.terrain.terrain_generator = STAIRS_TERRAIN_CFG.replace(num_rows=5, num_cols=4, curriculum=False)
         # self.scene.terrain.terrain_generator = ROUGH_TERRAINS_CFG.replace(num_rows=5, num_cols=4, curriculum=False)
         # self.terminations.base_contact.params["sensor_cfg"] = SceneEntityCfg("contact_forces", body_names=["base", "Head_.*"])
 
 
-# 261014 hw: day-4 stairs terrain (used by the experiment line in Go2EnvCfg)
+# day-4 stairs terrain (used by the experiment line in Go2EnvCfg)
 STAIRS_TERRAIN_CFG = terrain_gen.TerrainGeneratorCfg(
     size=(8.0, 8.0),
     border_width=20.0,

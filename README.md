@@ -81,7 +81,7 @@ Install in a new conda environment, separate from your existing environments.
 The commands below target Linux x86_64. See also the
 [official Isaac Lab 2.3.0 installation guide](https://isaac-sim.github.io/IsaacLab/v2.3.0/source/setup/installation/pip_installation.html).
 
-<!-- 261014 hw: install -->
+<!-- install -->
 ```bash
 cd /path/to/edu_rl_lab
 conda env create -f environment.yml
@@ -110,7 +110,7 @@ export EDU_GO2_USD=/absolute/path/to/go2.usd
 
 ## Training and Evaluation
 
-<!-- 261013 hw: wandb -->
+<!-- wandb -->
 Training logs to [wandb](https://wandb.ai) by default (project `edu_rl_lab`), and also writes
 local TensorBoard files. Run `wandb login` once per machine, or add `--logger tensorboard`
 to use TensorBoard only.
@@ -145,7 +145,7 @@ a checkpoint explicitly. Configurations and checkpoints are saved under
 `logs/rsl_rl/go2_velocity/<run>/`. At startup, the training script prints the
 path of the local PPO implementation it uses.
 
-<!-- 261014 hw: observation size -->
+<!-- observation size -->
 The default terrain is a flat tile. The actor receives 45-dimensional observations,
 the critic receives 60-dimensional observations, and the policy controls 12 joints.
 Edit `edu_rl_lab/tasks/locomotion/go2_env_cfg.py` for environment settings and

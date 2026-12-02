@@ -63,7 +63,7 @@ def main():
         print(f"[INFO] ONNX exported: {onnx_path}", flush=True)
         step = 0
         limit = args.steps if args.steps is not None else (args.video_length if args.video else None)
-        # 261022 hw: day-5 reset count per termination term (cumulative, printed every 5 s)
+        # day-5 reset count per termination term (cumulative, printed every 5 s)
         tm = env.unwrapped.termination_manager
         resets = dict.fromkeys(tm.active_terms, 0)
         print_every = round(5.0 / env.unwrapped.step_dt)
