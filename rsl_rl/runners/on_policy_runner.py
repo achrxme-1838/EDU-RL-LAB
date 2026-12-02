@@ -27,7 +27,7 @@ class OnPolicyRunner:
         train_cfg = self.cfg
         self.disable_logs = False
         self.gpu_world_size = 1
-        # 261013 hw: wandb
+        # wandb
         self.logger_type = self.cfg.get("logger", "tensorboard")
         self.alg_cfg = train_cfg["algorithm"]
         self.policy_cfg = train_cfg["policy"]
@@ -316,7 +316,7 @@ class OnPolicyRunner:
 
     def _prepare_logging_writer(self):
         """Write local TensorBoard logs for the PPO lesson, also sent to wandb if selected."""
-        # 261013 hw: wandb
+        # wandb
         if self.logger_type not in ("tensorboard", "wandb"):
             raise ValueError("Only the tensorboard and wandb loggers are supported.")
         if self.log_dir is not None and self.writer is None:
