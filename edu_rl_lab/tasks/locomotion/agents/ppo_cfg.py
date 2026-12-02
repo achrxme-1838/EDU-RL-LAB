@@ -41,7 +41,7 @@ class Go2PPORunnerCfg:
     max_iterations: int = 10000
     save_interval: int = 100
     experiment_name: str = "go2_velocity"
-    # 261013 hw: wandb
+    # wandb
     logger: str = "wandb"  # or "tensorboard"
     wandb_project: str = "edu_rl_lab"
     clip_actions: float | None = None
